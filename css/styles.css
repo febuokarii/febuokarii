@@ -2129,11 +2129,11 @@ input[type=submit]:hover,
 input[type=reset]:hover,
 input[type=button]:hover {
     background-color: var(--color-btn-hover);
-    border-color    : #233C67;
-    color           : #ffffff;
+    border-color    : var(--color-btn-hover);
+    color           : var(--color-btn-hover-text, #ffffff);
     outline         : 0;
-    box-shadow      : 0 0 30px rgba(35, 60, 103, 0.8), 0 0 60px rgba(35, 60, 103, 0.5), inset 0 0 15px rgba(100, 150, 200, 0.3);
-    text-shadow     : 0 0 10px rgba(35, 60, 103, 0.4);
+    transform       : translateY(-2px);
+    box-shadow      : 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 /* button primary
@@ -2159,10 +2159,10 @@ input[type=submit].btn--primary:hover,
 input[type=reset].btn--primary:hover,
 input[type=button].btn--primary:hover {
     background  : var(--color-btn-primary-hover);
-    border-color: #233C67;
-    color       : #ffffff;
-    box-shadow  : 0 0 30px rgba(35, 60, 103, 0.8), 0 0 60px rgba(35, 60, 103, 0.5), inset 0 0 15px rgba(100, 150, 200, 0.3);
-    text-shadow : 0 0 10px rgba(35, 60, 103, 0.4);
+    border-color: var(--color-btn-primary-hover);
+    color       : var(--color-btn-primary-hover-text, #ffffff);
+    transform   : translateY(-2px);
+    box-shadow  : 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 /* button modifiers
@@ -2202,10 +2202,10 @@ button.btn--stroke:focus,
 .btn--stroke:hover,
 button.btn--stroke:hover {
     background: var(--color-btn-stroke-hover) !important;
-    border    : 2px solid #233C67;
-    color     : #ffffff;
-    box-shadow: 0 0 30px rgba(35, 60, 103, 0.8), 0 0 60px rgba(35, 60, 103, 0.5), inset 0 0 15px rgba(100, 150, 200, 0.3);
-    text-shadow: 0 0 10px rgba(35, 60, 103, 0.4);
+    border    : 2px solid var(--color-btn-stroke-hover);
+    color     : var(--color-btn-stroke-hover-text, #ffffff);
+    transform : translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 .btn--pill,
@@ -3467,9 +3467,19 @@ td:last-child {
     bottom        : 0;
     width         : 100%;
     height        : 100%;
-    background    : linear-gradient(0deg, rgb(0, 0, 0) 15%, rgba(0, 0, 0, 0) 100%);
+    background    : linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 35%, rgba(0, 0, 0, 0) 65%),
+                    radial-gradient(120% 90% at 70% 40%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.45) 100%);
     pointer-events: none;
-    opacity       : 0.3;
+    opacity       : 1;
+}
+
+@keyframes ss-kenburns {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
 }
 
 .s-intro__content-media img {
@@ -3481,6 +3491,14 @@ td:last-child {
     height        : 100%;
     margin        : 0;
     padding       : 0;
+    animation     : ss-kenburns 28s ease-in-out infinite alternate;
+    will-change   : transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .s-intro__content-media img {
+        animation: none;
+    }
 }
 
 /* --------------------------------------------------------------------
@@ -4450,5 +4468,378 @@ td:last-child {
 @media screen and (max-width: 400px) {
     .ss-go-top {
         right: -2rem;
+    }
+}
+
+
+/* ===================================================================
+ * # ENHANCEMENTS
+ *
+ * Design polish layer: global details, hover states, scroll reveals.
+ *
+ * ------------------------------------------------------------------- */
+
+/* selection + scrollbar
+ */
+::selection {
+    background-color: var(--color-1);
+    color           : var(--color-white);
+}
+
+::-webkit-scrollbar {
+    width : 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-3-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background   : var(--color-gray-17);
+    border-radius: 5px;
+    border       : 2px solid var(--color-3-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-1);
+}
+
+/* consistent keyboard focus
+ */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+    outline   : 2px solid var(--color-1);
+    outline-offset: 3px;
+}
+
+/* smooth color transitions on interactive text links
+ */
+.s-header__menu-links a,
+.s-footer .link-list a,
+.s-about__list a,
+.entry__link {
+    transition-property: color, background-color, transform;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+}
+
+/* -------------------------------------------------------------------
+ * ## scroll reveal (JS-gated via html.js, set by inline script)
+ * ------------------------------------------------------------------- */
+html.js .s-reveal {
+    opacity              : 0;
+    transform            : translateY(40px);
+    transition-property  : opacity, transform;
+    transition-duration  : 0.8s;
+    transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change          : opacity, transform;
+}
+
+html.js .s-reveal.is-inview {
+    opacity  : 1;
+    transform: translateY(0);
+}
+
+html.js .s-reveal--left {
+    transform: translateX(-40px);
+}
+
+html.js .s-reveal--left.is-inview {
+    transform: translateX(0);
+}
+
+html.js .s-reveal--right {
+    transform: translateX(40px);
+}
+
+html.js .s-reveal--right.is-inview {
+    transform: translateX(0);
+}
+
+html.js .s-reveal--zoom {
+    transform: scale(0.94);
+}
+
+html.js .s-reveal--zoom.is-inview {
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js .s-reveal {
+        opacity  : 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* -------------------------------------------------------------------
+ * ## hero title accent + scroll cue
+ * ------------------------------------------------------------------- */
+.s-intro__title-accent {
+    font-style: italic;
+    color     : var(--color-1);
+}
+
+.s-intro__scroll-down .scroll-icon {
+    animation: ss-scroll-bounce 2.2s ease-in-out infinite;
+}
+
+@keyframes ss-scroll-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+.s-intro__social a {
+    opacity   : 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.s-intro__social a:hover,
+.s-intro__social a:focus {
+    opacity: 1;
+}
+
+.s-intro__social a:hover svg path,
+.s-intro__social a:hover svg circle,
+.s-intro__social a:focus svg path,
+.s-intro__social a:focus svg circle {
+    fill: var(--color-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .s-intro__scroll-down .scroll-icon {
+        animation: none;
+    }
+}
+
+/* -------------------------------------------------------------------
+ * ## site header nav
+ * ------------------------------------------------------------------- */
+.s-header__menu-links a {
+    position: relative;
+}
+
+.s-header__menu-links a::after {
+    content         : "";
+    display         : block;
+    height          : 2px;
+    width           : 100%;
+    background-color: var(--color-1);
+    position        : absolute;
+    bottom          : 0.2rem;
+    left            : 0;
+    transform       : scaleX(0);
+    transform-origin: left center;
+    transition      : transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.s-header__menu-links a:hover::after,
+.s-header__menu-links a:focus::after,
+.s-header__menu-links .current a::after {
+    transform: scaleX(1);
+}
+
+.s-header__menu-links a:hover,
+.s-header__menu-links a:focus {
+    color: white;
+}
+
+.s-header__menu-links .current a {
+    color: var(--color-1);
+}
+
+/* -------------------------------------------------------------------
+ * ## works / folio entries
+ * ------------------------------------------------------------------- */
+.folio-entries .entry__link img {
+    display      : block;
+    width        : 100%;
+    height       : auto;
+    transform    : scale(1);
+    transform-origin: center center;
+    transition   : transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.folio-entries .entry:hover .entry__link img,
+.folio-entries .entry:focus-within .entry__link img {
+    transform: scale(1.05);
+}
+
+.folio-entries .entry__link::before {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+.folio-entries .entry__cat {
+    display    : inline-block;
+    font-family: var(--font-1);
+    font-size  : calc(var(--text-size) * 0.75);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color      : var(--color-1-light);
+    margin-top : var(--vspace-0_25);
+}
+
+.folio-entries .entry__info {
+    padding: 0 var(--vspace-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folio-entries .entry__link img {
+        transition: none;
+    }
+}
+
+/* -------------------------------------------------------------------
+ * ## about blocks
+ * ------------------------------------------------------------------- */
+.s-about__block {
+    transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.s-about__block:hover {
+    transform: translateY(-4px);
+}
+
+.s-about__list li {
+    transition: transform 0.3s ease, padding-left 0.3s ease;
+}
+
+.s-about__list li:hover {
+    transform   : translateX(6px);
+}
+
+/* -------------------------------------------------------------------
+ * ## testimonials
+ * ------------------------------------------------------------------- */
+.s-testimonials__slide {
+    padding          : var(--vspace-1_5) var(--vspace-1_5) var(--vspace-2);
+    margin-bottom    : var(--vspace-1);
+    background-color : rgba(255, 255, 255, 0.03);
+    border           : 1px solid rgba(255, 255, 255, 0.06);
+    border-radius    : 4px;
+    transition       : border-color 0.4s ease, background-color 0.4s ease;
+}
+
+.s-testimonials__slide:hover {
+    border-color    : rgba(199, 62, 29, 0.35);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.s-testimonials__slide p {
+    font-size  : calc(var(--text-size) * 0.95);
+    line-height: 1.65;
+    color      : rgba(255, 255, 255, 0.75);
+}
+
+.s-testimonials__avatar {
+    border       : 2px solid var(--color-1);
+    outline      : none;
+}
+
+/* -------------------------------------------------------------------
+ * ## numbers / counters
+ * ------------------------------------------------------------------- */
+.counter-items__item {
+    padding-top   : var(--vspace-1);
+    border-top    : 1px solid rgba(255, 255, 255, 0.08);
+    transition    : transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.counter-items__item:hover {
+    transform: translateY(-4px);
+}
+
+.counter-items span {
+    color: var(--color-1);
+}
+
+.counter-items__item p {
+    font-size  : calc(var(--text-size) * 0.9);
+    line-height: 1.6;
+    color      : rgba(255, 255, 255, 0.55);
+}
+
+/* -------------------------------------------------------------------
+ * ## footer
+ * ------------------------------------------------------------------- */
+.s-footer .link-list a {
+    position     : relative;
+    display      : inline-block;
+    padding      : var(--vspace-0_125) 0;
+    transition   : color 0.3s ease, padding-left 0.3s ease;
+}
+
+.s-footer .link-list a::after {
+    content         : "";
+    display         : block;
+    height          : 1px;
+    width           : 100%;
+    background-color: var(--color-1);
+    position        : absolute;
+    bottom          : 0;
+    left            : 0;
+    transform       : scaleX(0);
+    transform-origin: left center;
+    transition      : transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.s-footer .link-list a:hover::after,
+.s-footer .link-list a:focus::after {
+    transform: scaleX(1);
+}
+
+.s-footer .link-list a:hover,
+.s-footer .link-list a:focus {
+    color       : var(--color-1-light);
+    padding-left: 4px;
+}
+
+.s-footer .s-footer__social a {
+    opacity   : 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.s-footer .s-footer__social a:hover,
+.s-footer .s-footer__social a:focus {
+    opacity: 1;
+}
+
+.s-footer .s-footer__social a:hover svg path,
+.s-footer .s-footer__social a:hover svg circle,
+.s-footer .s-footer__social a:focus svg path,
+.s-footer .s-footer__social a:focus svg circle {
+    fill: var(--color-1);
+}
+
+.ss-go-top a {
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.ss-go-top a:hover {
+    border-color: var(--color-1);
+    transform   : translateY(-3px);
+}
+
+.ss-go-top a:hover svg path {
+    fill: var(--color-1);
+}
+
+.s-footer__buttons .btn {
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .counter-items__item,
+    .s-about__block,
+    .s-testimonials__slide {
+        transition: none;
     }
 }

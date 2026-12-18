@@ -296,6 +296,40 @@
     }; // end ssMoveTo
 
 
+   /* scroll reveal
+    * ------------------------------------------------------ */
+    const ssScrollReveal = function() {
+
+        const targets = document.querySelectorAll(
+            '.section-header, .s-about__block, .folio-entries .entry, ' +
+            '.counter-items__item, .s-testimonials__slide, .s-footer__block'
+        );
+
+        if (!targets.length || !('IntersectionObserver' in window)) return;
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-inview');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold : 0.12,
+            rootMargin: '0px 0px -8% 0px'
+        });
+
+        targets.forEach(function(el) {
+            const siblings = Array.from(el.parentElement.children);
+            const index    = siblings.indexOf(el);
+            el.style.transitionDelay = Math.min(index * 90, 360) + 'ms';
+            el.classList.add('s-reveal');
+            observer.observe(el);
+        });
+
+    }; // end ssScrollReveal
+
+
    /* Initialize
     * ------------------------------------------------------ */
     (function ssInit() {
@@ -308,6 +342,7 @@
         ssSwiper();
         ssAlertBoxes();
         ssMoveTo();
+        ssScrollReveal();
 
     })();
 
