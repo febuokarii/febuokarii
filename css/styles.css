@@ -4832,6 +4832,22 @@ html.js .s-reveal--zoom.is-inview {
     fill: var(--color-1);
 }
 
+/* -------------------------------------------------------------------
+ * ## wider grid: works section and below
+ * extends content by ~5% on each side so it covers more of the page
+ * ------------------------------------------------------------------- */
+.s-works,
+.s-numbers,
+.s-footer {
+    --width-grid-max: 1400px;
+}
+
+.s-works .row,
+.s-numbers .row,
+.s-footer .row {
+    width: min(100%, calc(var(--width-grid-max) + 10vw));
+}
+
 .s-footer__buttons .btn {
     transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
