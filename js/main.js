@@ -174,37 +174,78 @@
     } // end ssGLightbox
 
 
-   /* swiper
-    * ------------------------------------------------------ */ 
-    const ssSwiper = function() {
+   /* testimonials scroller
+    * ------------------------------------------------------ */
+    const ssTestimonials = function() {
 
-        const testimonialsSwiper = new Swiper('.s-testimonials__slider', {
+        const slider = document.querySelector('.s-testimonials__slider');
+        if (!slider) return;
 
-            slidesPerView: 1,
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-            },
-            breakpoints: {
-                // when window width is > 400px
-                401: {
-                    slidesPerView: 1,
-                    spaceBetween: 20
-                },
-                // when window width is > 800px
-                801: {
-                    slidesPerView: 2,
-                    spaceBetween: 50
-                },
-                // when window width is > 1180px
-                1181: {
-                    slidesPerView: 3,
-                    spaceBetween: 48
-                }
-            }
+        const track = slider.querySelector('.s-testimonials__track');
+        const first = track ? track.querySelector('.s-testimonials__slide') : null;
+        if (!track || !first) return;
+
+        const step = function() {
+            const gap = parseFloat(window.getComputedStyle(first).marginRight) || 0;
+            return first.offsetWidth + gap;
+        };
+
+        // arrow buttons
+        const arrows = [
+            { cls: 's-testimonials__arrow--prev', label: 'Previous reviews', dir: -1, path: 'M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z' },
+            { cls: 's-testimonials__arrow--next', label: 'Next reviews',     dir:  1, path: 'M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z' }
+        ];
+
+        arrows.forEach(function(cfg) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 's-testimonials__arrow ' + cfg.cls;
+            btn.setAttribute('aria-label', cfg.label);
+            btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + cfg.path + '"/></svg>';
+            btn.addEventListener('click', function() {
+                slider.scrollBy({ left: cfg.dir * step(), behavior: 'smooth' });
+            });
+            slider.appendChild(btn);
         });
 
-    }; // end ssSwiper
+        // drag to scroll
+        let isDown = false, startX = 0, startScroll = 0, moved = false;
+
+        slider.addEventListener('pointerdown', function(e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            isDown = true;
+            moved = false;
+            startX = e.clientX;
+            startScroll = slider.scrollLeft;
+            slider.classList.add('is-dragging');
+            slider.setPointerCapture(e.pointerId);
+        });
+
+        slider.addEventListener('pointermove', function(e) {
+            if (!isDown) return;
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 4) moved = true;
+            slider.scrollLeft = startScroll - dx;
+        });
+
+        const endDrag = function() {
+            isDown = false;
+            slider.classList.remove('is-dragging');
+        };
+
+        slider.addEventListener('pointerup', endDrag);
+        slider.addEventListener('pointercancel', endDrag);
+
+        // suppress click after a drag so links don't fire accidentally
+        slider.addEventListener('click', function(e) {
+            if (moved) {
+                e.preventDefault();
+                e.stopPropagation();
+                moved = false;
+            }
+        }, true);
+
+    }; // end ssTestimonials
 
 
    /* alert boxes
@@ -302,7 +343,7 @@
 
         const targets = document.querySelectorAll(
             '.section-header, .s-about__block, .folio-entries .entry, ' +
-            '.counter-items__item, .s-testimonials__slide, .s-footer__block'
+            '.counter-items__item, .s-footer__block'
         );
 
         if (!targets.length || !('IntersectionObserver' in window)) return;
@@ -330,6 +371,152 @@
     }; // end ssScrollReveal
 
 
+   /* scroll-driven storytelling
+    * progress bar, hero scroll-out, section header parallax
+    * ------------------------------------------------------ */
+    const ssScrollStory = function() {
+
+        const progressBar = document.querySelector('.s-scroll-progress');
+        const hero        = document.querySelector('#intro');
+        const heroFade    = hero ? hero.querySelectorAll(
+            '.s-intro__content, .s-intro__social, .s-intro__scroll-down, .s-intro__btn-download'
+        ) : [];
+        const heroMedia   = hero ? hero.querySelector('.s-intro__content-media') : null;
+        const sectionHeads = document.querySelectorAll('.section-header');
+
+        let ticking = false;
+
+        function update() {
+
+            ticking = false;
+
+            const y     = window.scrollY;
+            const docH  = document.documentElement.scrollHeight - window.innerHeight;
+            const docP  = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
+
+            // reading progress bar
+            if (progressBar) {
+                progressBar.style.transform = 'scaleX(' + docP + ')';
+            }
+
+            // hero scroll-out (only once scrolling starts, so the
+            // intro entrance animation is not overridden at the top)
+            if (hero) {
+                const hp = Math.min(y / hero.offsetHeight, 1);
+                heroFade.forEach(function(el) {
+                    if (hp <= 0.001) {
+                        el.style.opacity   = '';
+                        el.style.transform = '';
+                    } else {
+                        el.style.opacity   = Math.max(1 - hp * 1.4, 0);
+                        el.style.transform = 'translateY(' + (-hp * 90) + 'px)';
+                    }
+                });
+                if (heroMedia) {
+                    heroMedia.style.transform = hp > 0.001
+                        ? 'scale(' + (1 + hp * 0.12) + ')'
+                        : '';
+                }
+            }
+
+            // section header titles drift at different speed (parallax)
+            const vhCenter = window.innerHeight / 2;
+            sectionHeads.forEach(function(header) {
+                if (!header.classList.contains('is-inview')) return;
+                const title = header.querySelector('.text-display-title');
+                if (!title) return;
+                const r = header.getBoundingClientRect();
+                const off = ((r.top + r.height / 2) - vhCenter) / vhCenter;
+                title.style.transform = 'translateY(' + (-off * 26).toFixed(1) + 'px)';
+            });
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', update);
+        update();
+
+    }; // end ssScrollStory
+
+
+   /* animated counters
+    * ------------------------------------------------------ */
+    const ssCounters = function() {
+
+        const nums = document.querySelectorAll('.counter-items .num');
+        if (!nums.length || !('IntersectionObserver' in window)) return;
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                observer.unobserve(entry.target);
+
+                const el    = entry.target;
+                const node = el.childNodes[0];
+                const text = node ? node.textContent.trim() : '';
+                const m    = text.match(/^([\d.]+)([kKmM]?)$/);
+                if (!m) return;
+
+                const target   = parseFloat(m[1]);
+                const suffix   = m[2] || '';
+                const decimal  = m[1].indexOf('.') !== -1;
+                const duration = 1600;
+                const t0       = performance.now();
+
+                function tick(t) {
+                    const p = Math.min((t - t0) / duration, 1);
+                    const e = 1 - Math.pow(1 - p, 3);
+                    const v = target * e;
+                    node.textContent = (decimal ? v.toFixed(1) : Math.round(v)) + suffix;
+                    if (p < 1) requestAnimationFrame(tick);
+                }
+
+                requestAnimationFrame(tick);
+            });
+        }, { threshold: 0.4 });
+
+        nums.forEach(function(num) { observer.observe(num); });
+
+    }; // end ssCounters
+
+
+   /* masked word-by-word title reveal
+    * ------------------------------------------------------ */
+    const ssTitleReveal = function() {
+
+        document.querySelectorAll('.text-display-title').forEach(function(title) {
+
+            const words = title.textContent.trim().split(/\s+/);
+            if (!words.length) return;
+
+            title.textContent = '';
+
+            words.forEach(function(word, i) {
+                const mask  = document.createElement('span');
+                const inner = document.createElement('span');
+
+                mask.className  = 'tt-word';
+                inner.className = 'tt-inner';
+                inner.textContent = word;
+                inner.style.setProperty('--tt-delay', (i * 70) + 'ms');
+
+                mask.appendChild(inner);
+                title.appendChild(mask);
+
+                if (i < words.length - 1) {
+                    title.appendChild(document.createTextNode(' '));
+                }
+            });
+        });
+
+    }; // end ssTitleReveal
+
+
    /* Initialize
     * ------------------------------------------------------ */
     (function ssInit() {
@@ -339,10 +526,13 @@
         ssMobileMenu();
         ssScrollSpy();
         ssGLightbox();
-        ssSwiper();
+        ssTestimonials();
         ssAlertBoxes();
         ssMoveTo();
         ssScrollReveal();
+        ssScrollStory();
+        ssCounters();
+        ssTitleReveal();
 
     })();
 

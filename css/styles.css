@@ -90,22 +90,22 @@
  * ------------------------------------------------------------------- */
 :root {
 
-  /* color-1(#C73E1D)
+  /* color-1(#1FBFB0)
    * color-2(#2F352B)
    * color-3(#1A1A1A)
    */
-    --color-1: hsla(12, 75%, 45%, 1);
+    --color-1: hsla(176, 72%, 44%, 1);
     --color-2: hsla(96, 10%, 19%, 1);
     --color-3: hsla(0, 0%, 10%, 1);
 
   /* theme color variations
    */
-    --color-1-lightest: hsla(12, 75%, 75%, 1);
-    --color-1-lighter : hsla(12, 75%, 65%, 1);
-    --color-1-light   : hsla(12, 75%, 55%, 1);
-    --color-1-dark    : hsla(12, 75%, 35%, 1);
-    --color-1-darker  : hsla(12, 75%, 25%, 1);
-    --color-1-darkest : hsla(12, 75%, 15%, 1);
+    --color-1-lightest: hsla(176, 72%, 74%, 1);
+    --color-1-lighter : hsla(176, 72%, 64%, 1);
+    --color-1-light   : hsla(176, 72%, 54%, 1);
+    --color-1-dark    : hsla(176, 72%, 34%, 1);
+    --color-1-darker  : hsla(176, 72%, 24%, 1);
+    --color-1-darkest : hsla(176, 72%, 14%, 1);
 
     --color-2-lightest: hsla(96, 10%, 49%, 1);
     --color-2-lighter : hsla(96, 10%, 39%, 1);
@@ -171,17 +171,17 @@
 
   /* buttons
    */
-    --color-btn                   : #233C67;
+    --color-btn                   : #0f4c4a;
     --color-btn-text              : #ffffff;
-    --color-btn-hover             : #0f1d35;
+    --color-btn-hover             : #0a3a37;
     --color-btn-hover-text        : #ffffff;
-    --color-btn-primary           : #233C67;
+    --color-btn-primary           : #0f4c4a;
     --color-btn-primary-text      : var(--color-white);
-    --color-btn-primary-hover     : #0f1d35;
+    --color-btn-primary-hover     : #0a3a37;
     --color-btn-primary-hover-text: var(--color-white);
-    --color-btn-stroke            : #233C67;
+    --color-btn-stroke            : #0f4c4a;
     --color-btn-stroke-text       : #ffffff;
-    --color-btn-stroke-hover      : #0f1d35;
+    --color-btn-stroke-hover      : #0a3a37;
     --color-btn-stroke-hover-text : var(--color-white);
 
   /* preloader
@@ -192,7 +192,7 @@
 
   /* others
    */
-    --color-body-bg: #000000;
+    --color-body-bg: #060b0b;
     --color-border : rgba(255, 255, 255, .1);
     --border-radius: 5px;
 }
@@ -2744,7 +2744,7 @@ td:last-child {
     font-size     : 10em;
     letter-spacing: -0.05em;
     line-height   : 1;
-    color         : var(--color-gray-11);
+    color         : hsla(176, 55%, 38%, 1);
     margin-right  : var(--vspace-0_5);
     position      : absolute;
     top           : -0.25em;
@@ -2757,7 +2757,7 @@ td:last-child {
 }
 
 .section-header.light-on-dark::before {
-    color: rgba(255, 255, 255, 0.15);
+    color: hsla(176, 60%, 45%, 0.16);
 }
 
 /* ------------------------------------------------------------------- 
@@ -3900,7 +3900,7 @@ td:last-child {
 .s-about {
     padding-top: var(--vspace-7);
     color      : #ffffff;
-    background-color: #0a0a0a;
+    background-color: #0b1514;
 }
 
 /* --------------------------------------------------------------------
@@ -3971,7 +3971,7 @@ td:last-child {
 .s-works {
     padding-top   : var(--vspace-6);
     padding-bottom: var(--vspace-1);
-    background-color: #1a1a1a;
+    background-color: #101e1d;
     color: #ffffff;
 }
 
@@ -4076,7 +4076,7 @@ td:last-child {
  * ## testimonials
  * ------------------------------------------------------------------- */
 .s-testimonials {
-    padding-top   : var(--vspace-4_5);
+    padding-top   : var(--vspace-1_5);
     padding-bottom: var(--vspace-4);
 }
 
@@ -4174,7 +4174,7 @@ td:last-child {
 .s-numbers {
     padding-top     : var(--vspace-5_5);
     padding-bottom  : var(--vspace-4);
-    background-color: #0a0a0a;
+    background-color: #0b1514;
     color           : #ffffff;
 }
 
@@ -4231,7 +4231,7 @@ td:last-child {
  * ------------------------------------------------------------------- */
 .s-footer {
     --bottom-padding: var(--vspace-2_5);
-    background-color: #000000;
+    background-color: #070e0d;
     margin-top      : auto;
     padding-top     : var(--vspace-6);
     padding-bottom  : var(--bottom-padding);
@@ -4579,7 +4579,11 @@ html.js .s-reveal--zoom.is-inview {
  * ------------------------------------------------------------------- */
 .s-intro__title-accent {
     font-style: italic;
-    color     : var(--color-1);
+    background: linear-gradient(100deg, var(--color-1-light) 0%, var(--color-1-lightest) 60%, var(--color-1-lighter) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
 .s-intro__scroll-down .scroll-icon {
@@ -4729,7 +4733,7 @@ html.js .s-reveal--zoom.is-inview {
 }
 
 .s-testimonials__slide:hover {
-    border-color    : rgba(199, 62, 29, 0.35);
+    border-color    : rgba(31, 191, 176, 0.35);
     background-color: rgba(255, 255, 255, 0.05);
 }
 
@@ -4859,3 +4863,368 @@ html.js .s-reveal--zoom.is-inview {
         transition: none;
     }
 }
+
+/* -------------------------------------------------------------------
+ * ## intro pretitle marker
+ * ------------------------------------------------------------------- */
+.s-intro__content-pretitle::before {
+    content         : "";
+    display         : inline-block;
+    width           : 0.55em;
+    height          : 0.55em;
+    margin-right    : 0.6em;
+    border-radius   : 2px;
+    background-color: var(--color-1);
+    transform       : translateY(-0.05em) rotate(45deg);
+}
+
+/* -------------------------------------------------------------------
+ * ## about: readable bio + highlighted closing line + list markers
+ * ------------------------------------------------------------------- */
+.s-about .attention-getter {
+    max-width : 78rem;
+    margin-left : auto;
+    margin-right: auto;
+    font-size : calc(var(--text-size) * 1.02);
+    line-height: 1.9;
+    color     : rgba(255, 255, 255, 0.82);
+}
+
+.s-about .attention-getter + .attention-getter {
+    margin-top   : var(--vspace-1_75);
+    padding-left : var(--vspace-1);
+    border-left  : 3px solid var(--color-1);
+    color        : var(--color-1-light);
+    font-weight  : 500;
+    font-size    : calc(var(--text-size) * 1.1);
+    line-height  : var(--vspace-1_25);
+}
+
+.s-about__list li {
+    position     : relative;
+    padding-left : var(--vspace-0_75);
+}
+
+.s-about__list li::before {
+    content         : "";
+    display         : block;
+    width           : 1.4rem;
+    height          : 2px;
+    background-color: var(--color-1);
+    position        : absolute;
+    left            : 0;
+    top             : 0.72em;
+    opacity         : 0.7;
+    transition      : width 0.3s ease;
+}
+
+.s-about__list li:hover::before {
+    width: 2.2rem;
+}
+
+/* -------------------------------------------------------------------
+ * ## works: index numbers on portfolio entries
+ * ------------------------------------------------------------------- */
+.folio-entries {
+    counter-reset: ss-entry;
+}
+
+.folio-entries .entry {
+    counter-increment: ss-entry;
+}
+
+.folio-entries .entry::before {
+    content         : "0" counter(ss-entry);
+    font-family     : var(--font-1);
+    font-weight     : 600;
+    font-size       : var(--text-sm);
+    letter-spacing  : 0.18em;
+    line-height     : 1;
+    color           : var(--color-1-light);
+    background-color: rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter : blur(6px);
+    border          : 1px solid rgba(255, 255, 255, 0.12);
+    border-radius   : 4px;
+    padding         : 8px 12px;
+    position        : absolute;
+    top             : calc(var(--gutter) + var(--vspace-0_25));
+    left            : calc(var(--gutter) + var(--vspace-0_25));
+    z-index         : 3;
+    opacity         : 0;
+    transform       : translateY(-8px);
+    transition      : opacity 0.4s ease, transform 0.4s ease;
+    pointer-events  : none;
+}
+
+.folio-entries .entry:hover::before,
+.folio-entries .entry:focus-within::before {
+    opacity  : 1;
+    transform: translateY(0);
+}
+
+/* -------------------------------------------------------------------
+ * ## numbers: gradient figures
+ * ------------------------------------------------------------------- */
+.counter-items .num {
+    background: linear-gradient(120deg, #ffffff 20%, var(--color-1-light) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.counter-items__item h5 {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* -------------------------------------------------------------------
+ * ## footer headings
+ * ------------------------------------------------------------------- */
+.s-footer h5 {
+    font-family    : var(--font-1);
+    font-size      : calc(var(--text-size) * 0.85);
+    font-weight    : 600;
+    letter-spacing : 0.18em;
+    text-transform : uppercase;
+    color          : var(--color-1-light);
+    margin-bottom  : var(--vspace-0_75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folio-entries .entry::before {
+        transition: none;
+    }
+}
+
+/* -------------------------------------------------------------------
+ * ## testimonials scroller
+ * drag / arrow / trackpad scroll with snap — every card fully visible
+ * ------------------------------------------------------------------- */
+.s-testimonials__slider {
+    overflow-x        : auto;
+    overflow-y        : hidden;
+    padding           : var(--vspace-0_5) 0;
+    position          : relative;
+    cursor            : grab;
+    scroll-snap-type  : x mandatory;
+    scrollbar-width   : none;
+    -ms-overflow-style: none;
+    scroll-behavior   : smooth;
+}
+
+.s-testimonials__slider::-webkit-scrollbar {
+    display: none;
+}
+
+.s-testimonials__slider.is-dragging {
+    cursor          : grabbing;
+    scroll-snap-type: none;
+    user-select     : none;
+}
+
+.s-testimonials__track {
+    display     : flex;
+    width       : max-content;
+    align-items : stretch;
+}
+
+.s-testimonials__track .s-testimonials__slide {
+    flex              : 0 0 auto;
+    width             : clamp(360px, 40vw, 560px);
+    margin-right      : var(--vspace-1_5);
+    margin-bottom     : 0;
+    scroll-snap-align : start;
+    scroll-snap-stop  : always;
+}
+
+/* navigation arrows */
+.s-testimonials__arrow {
+    z-index         : 3;
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    width           : var(--vspace-2_5);
+    height          : var(--vspace-2_5);
+    border-radius   : 50%;
+    border          : 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter : blur(8px);
+    color           : #ffffff;
+    font-size       : var(--text-lg);
+    line-height     : 1;
+    cursor          : pointer;
+    position        : absolute;
+    top             : 50%;
+    transform       : translateY(-50%);
+    transition      : border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.s-testimonials__arrow:hover {
+    border-color    : var(--color-1);
+    background-color: rgba(15, 76, 74, 0.75);
+    transform       : translateY(-50%) scale(1.08);
+}
+
+.s-testimonials__arrow--prev {
+    left: var(--vspace-0_5);
+}
+
+.s-testimonials__arrow--next {
+    right: var(--vspace-0_5);
+}
+
+.s-testimonials__arrow svg {
+    width : 1.4rem;
+    height: 1.4rem;
+    fill  : currentColor;
+}
+
+@media (max-width: 600px) {
+    .s-testimonials__arrow {
+        display: none;
+    }
+}
+
+/* -------------------------------------------------------------------
+ * ## scroll-driven storytelling
+ * progress bar, hero scroll-out, pinned horizontal works gallery
+ * ------------------------------------------------------------------- */
+
+/* film grain overlay — subtle cinematic texture */
+.s-grain {
+    z-index        : 250;
+    position       : fixed;
+    inset          : 0;
+    pointer-events : none;
+    opacity        : 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+}
+
+/* word-by-word masked title reveal (spans injected by JS) */
+html.js .tt-word {
+    display        : inline-block;
+    overflow       : hidden;
+    vertical-align : top;
+    padding-bottom : 0.08em;
+    margin-bottom  : -0.08em;
+}
+
+html.js .tt-inner {
+    display            : inline-block;
+    transform          : translateY(115%);
+    transition         : transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay   : var(--tt-delay, 0s);
+    will-change        : transform;
+}
+
+html.js .section-header.is-inview .tt-inner {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js .tt-inner {
+        transform  : none;
+        transition : none;
+    }
+}
+
+/* reading progress bar */
+.s-scroll-progress {
+    z-index         : 300;
+    position        : fixed;
+    top             : 0;
+    left            : 0;
+    width           : 100%;
+    height          : 3px;
+    background      : linear-gradient(90deg, var(--color-1-dark), var(--color-1-light), var(--color-1-lightest));
+    transform       : scaleX(0);
+    transform-origin: left center;
+    pointer-events  : none;
+}
+
+/* hero scroll-out (transform/opacity driven by JS scroll handler) */
+.s-intro__content,
+.s-intro__social,
+.s-intro__scroll-down,
+.s-intro__btn-download {
+    will-change: transform, opacity;
+}
+
+/* works: large 2-column grid (replaces the pinned horizontal gallery) */
+.s-works__gallery,
+.s-works__pin {
+    display        : block;
+    height         : auto;
+    overflow       : visible;
+    position       : static;
+    padding-top    : 0;
+    padding-bottom : 0;
+}
+
+.s-works__pin .folio-entries {
+    display             : grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap                : var(--vspace-1_5);
+    width              : 100%;
+    max-width          : none;
+    margin             : 0;
+    padding            : 0;
+    will-change        : auto;
+}
+
+.s-works__pin .folio-entries .entry {
+    flex : none;
+    width: auto;
+}
+
+.s-works__pin .folio-entries .entry__link img {
+    display      : block;
+    width        : 100%;
+    aspect-ratio : 1 / 1;
+    object-fit   : cover;
+}
+
+/* alternate entries get a slight grade shift for variety */
+.s-works__pin .entry--alt .entry__link img {
+    filter: saturate(1.12) hue-rotate(18deg) brightness(1.03);
+}
+
+.s-works__pin .entry__info .entry__title {
+    font-size: calc(var(--text-size) * 1.2);
+}
+
+.s-works__pin .entry__info .entry__cat {
+    font-size: calc(var(--text-size) * 0.85);
+}
+
+/* tighter gap before the next section — no dead space */
+.s-works {
+    padding-bottom: var(--vspace-0_5);
+}
+
+/* tablet: still 2 columns but smaller gap */
+@media screen and (max-width: 900px) {
+    .s-works__pin .folio-entries {
+        gap: var(--vspace-1);
+    }
+}
+
+/* mobile: single column stack */
+@media screen and (max-width: 600px) {
+    .s-works__pin .folio-entries {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .s-intro__content,
+    .s-intro__social,
+    .s-intro__scroll-down,
+    .s-intro__btn-download {
+        will-change: auto;
+    }
+}
+
