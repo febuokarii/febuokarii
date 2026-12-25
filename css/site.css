@@ -721,7 +721,8 @@ button { font: inherit; cursor: pointer; }
 .video-card.is-hidden { display: none; }
 
 /* "view all" button under the videos grid */
-.videos-more {
+.videos-more,
+.works-more {
     display          : inline-flex;
     align-items      : center;
     justify-content  : center;
@@ -738,17 +739,21 @@ button { font: inherit; cursor: pointer; }
     transition       : background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease), gap 0.3s var(--ease);
 }
 
-.videos-more svg { transition: transform 0.3s var(--ease); }
-.videos-more:hover {
+.videos-more svg,
+.works-more svg { transition: transform 0.3s var(--ease); }
+.videos-more:hover,
+.works-more:hover {
     background : var(--teal);
     color      : var(--bg);
     transform  : translateY(-2px);
     gap        : 18px;
 }
-.videos-more:hover svg { transform: translateX(4px); }
+.videos-more:hover svg,
+.works-more:hover svg { transform: translateX(4px); }
 
 /* dedicated videos page */
-.videos-page {
+.videos-page,
+.works-page {
     padding-top     : 140px;
     padding-bottom  : 80px;
     min-height      : 100svh;
