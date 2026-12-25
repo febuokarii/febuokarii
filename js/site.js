@@ -13,6 +13,40 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    /* hero video — mouse scrubs the timeline (left/right = earlier/later) */
+    var hero      = document.querySelector('.hero');
+    var heroMedia = document.querySelector('.hero__media');
+    var heroVideo = heroMedia ? heroMedia.querySelector('video') : null;
+    var finePointer = window.matchMedia('(pointer: fine)').matches;
+    var reduced     = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (hero && heroVideo && finePointer && !reduced) {
+        var targetTime = -1;
+
+        /* reversed: mouse left = end of video, mouse right = start */
+        hero.addEventListener('mousemove', function (e) {
+            if (!heroVideo.duration) return;
+            var r = hero.getBoundingClientRect();
+            var p = 1 - Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+            targetTime = p * heroVideo.duration;
+            heroVideo.pause();
+        });
+
+        /* single rAF loop — only seek when needed and not mid-seek (no lag) */
+        (function scrubLoop() {
+            if (targetTime >= 0 && !heroVideo.seeking &&
+                Math.abs(heroVideo.currentTime - targetTime) > 0.12) {
+                heroVideo.currentTime = targetTime;
+            }
+            requestAnimationFrame(scrubLoop);
+        })();
+
+        hero.addEventListener('mouseleave', function () {
+            targetTime = -1;
+            heroVideo.play();
+        });
+    }
+
     /* scroll reveal */
     var revealEls = document.querySelectorAll(
         '.section-head, .about__head, .about__bio p, .about__list-block, .quote, .contact__inner > *'

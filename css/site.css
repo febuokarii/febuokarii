@@ -125,6 +125,7 @@ button { font: inherit; cursor: pointer; }
     overflow        : hidden;
     padding         : 120px var(--pad) 80px;
     background      : radial-gradient(60% 50% at 75% 40%, rgba(46, 196, 182, 0.10), transparent 70%);
+    perspective     : 1200px;
 }
 
 .hero__media {
@@ -136,11 +137,13 @@ button { font: inherit; cursor: pointer; }
     pointer-events: none;
 }
 
-.hero__media img {
-    width     : 100%;
-    height    : 100%;
+.hero__media video {
+    display  : block;
+    width    : 100%;
+    height   : 100%;
     object-fit: cover;
-    /* fade the image into the cream background on its left edge */
+    border   : 0;
+    /* fade the video into the background on its left edge */
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
     mask-image        : linear-gradient(90deg, transparent 0%, #000 55%);
 }
@@ -948,7 +951,7 @@ html.js .reveal.is-inview {
 
 @media (max-width: 767px) {
     .hero__media { width: 100%; opacity: 0.5; }
-    .hero__media img { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 60%); mask-image: linear-gradient(180deg, transparent 0%, #000 60%); }
+    .hero__media video { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 60%); mask-image: linear-gradient(180deg, transparent 0%, #000 60%); }
     .works__grid { grid-template-columns: repeat(2, 1fr); }
     .videos__grid { grid-template-columns: repeat(2, 1fr); }
     .site-nav { gap: 14px; font-size: 14px; }
